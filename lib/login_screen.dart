@@ -106,21 +106,21 @@ class _LoginScreenState
               key: formKey,
               child: Column(
                 children: [
-                  Container(
-                    height: 100,
-                    width: 100,
-                    decoration:
-                    BoxDecoration(
-                      color: Colors.blue
-                          .withOpacity(0.1),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.location_on,
-                      size: 55,
-                      color: Colors.blue,
-                    ),
-                  ),
+                  // Container(
+                  //   height: 100,
+                  //   width: 100,
+                  //   decoration:
+                  //   BoxDecoration(
+                  //     color: Colors.blue
+                  //         .withOpacity(0.1),
+                  //     shape: BoxShape.circle,
+                  //   ),
+                  //   child: const Icon(
+                  //     Icons.location_on,
+                  //     size: 55,
+                  //     color: Colors.blue,
+                  //   ),
+                  // ),
 
                   const SizedBox(
                     height: 25,

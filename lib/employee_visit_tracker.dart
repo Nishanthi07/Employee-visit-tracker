@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
+// import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:test_1/service/employee_service.dart';
 
@@ -601,71 +601,71 @@ class _VisitFormScreenState extends State<VisitFormScreen> {
     }
   }
 
-  Future<void> getCurrentLocation() async {
-    setState(() {
-      isGettingLocation = true;
-    });
-
-    try {
-      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-
-      if (!serviceEnabled) {
-        throw Exception(
-          'Location service is disabled. Please enable GPS.',
-        );
-      }
-
-      LocationPermission permission = await Geolocator.checkPermission();
-
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-
-      if (permission == LocationPermission.denied ||
-          permission == LocationPermission.deniedForever) {
-        throw Exception(
-          'Location permission is required.',
-        );
-      }
-
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
-
-      setState(() {
-        latitudeController.text = position.latitude.toString();
-
-        longitudeController.text = position.longitude.toString();
-      });
-
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Current location captured',
-          ),
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            e.toString(),
-          ),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } finally {
-      if (mounted) {
-        setState(() {
-          isGettingLocation = false;
-        });
-      }
-    }
-  }
+  // Future<void> getCurrentLocation() async {
+  //   setState(() {
+  //     isGettingLocation = true;
+  //   });
+  //
+  //   try {
+  //     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  //
+  //     if (!serviceEnabled) {
+  //       throw Exception(
+  //         'Location service is disabled. Please enable GPS.',
+  //       );
+  //     }
+  //
+  //     LocationPermission permission = await Geolocator.checkPermission();
+  //
+  //     if (permission == LocationPermission.denied) {
+  //       permission = await Geolocator.requestPermission();
+  //     }
+  //
+  //     if (permission == LocationPermission.denied ||
+  //         permission == LocationPermission.deniedForever) {
+  //       throw Exception(
+  //         'Location permission is required.',
+  //       );
+  //     }
+  //
+  //     final position = await Geolocator.getCurrentPosition(
+  //       desiredAccuracy: LocationAccuracy.high,
+  //     );
+  //
+  //     setState(() {
+  //       latitudeController.text = position.latitude.toString();
+  //
+  //       longitudeController.text = position.longitude.toString();
+  //     });
+  //
+  //     if (!mounted) return;
+  //
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(
+  //         content: Text(
+  //           'Current location captured',
+  //         ),
+  //       ),
+  //     );
+  //   } catch (e) {
+  //     if (!mounted) return;
+  //
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text(
+  //           e.toString(),
+  //         ),
+  //         backgroundColor: Colors.red,
+  //       ),
+  //     );
+  //   } finally {
+  //     if (mounted) {
+  //       setState(() {
+  //         isGettingLocation = false;
+  //       });
+  //     }
+  //   }
+  // }
 
   Future<void> saveVisit() async {
     if (!formKey.currentState!.validate()) {
@@ -909,25 +909,25 @@ class _VisitFormScreenState extends State<VisitFormScreen> {
               const SizedBox(
                 height: 12,
               ),
-              OutlinedButton.icon(
-                onPressed: isGettingLocation ? null : getCurrentLocation,
-                icon: isGettingLocation
-                    ? const SizedBox(
-                        height: 18,
-                        width: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                        ),
-                      )
-                    : const Icon(
-                        Icons.my_location,
-                      ),
-                label: Text(
-                  isGettingLocation
-                      ? 'Getting Location...'
-                      : 'Get Current Location',
-                ),
-              ),
+              // OutlinedButton.icon(
+              //   onPressed: isGettingLocation ? null : getCurrentLocation,
+              //   icon: isGettingLocation
+              //       ? const SizedBox(
+              //           height: 18,
+              //           width: 18,
+              //           child: CircularProgressIndicator(
+              //             strokeWidth: 2,
+              //           ),
+              //         )
+              //       : const Icon(
+              //           Icons.my_location,
+              //         ),
+              //   label: Text(
+              //     isGettingLocation
+              //         ? 'Getting Location...'
+              //         : 'Get Current Location',
+              //   ),
+              // ),
 
               const SizedBox(
                 height: 20,
