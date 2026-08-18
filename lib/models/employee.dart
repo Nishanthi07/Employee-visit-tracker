@@ -21,10 +21,12 @@ class Visit {
 
   factory Visit.fromJson(Map<String, dynamic> json) {
     return Visit(
-      id: json['id'],
-      name: json['name'] ?? '',
-      phone: json['phone'] ?? '',
-      visitDate: json['visit_date'] ?? '',
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id'].toString()),
+      name: json['name']?.toString() ?? '',
+      phone: json['phone']?.toString() ?? '',
+      visitDate: json['visit_date']?.toString() ?? '',
       latitude: double.tryParse(
         json['latitude'].toString(),
       ) ??
@@ -33,13 +35,14 @@ class Visit {
         json['longitude'].toString(),
       ) ??
           0.0,
-      status: json['status'] ?? 'Pending',
-      remark: json['remark'] ?? '',
+      status: json['status']?.toString() ?? 'Pending',
+      remark: json['remark']?.toString() ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'name': name,
       'phone': phone,
       'visit_date': visitDate,
@@ -50,4 +53,3 @@ class Visit {
     };
   }
 }
-

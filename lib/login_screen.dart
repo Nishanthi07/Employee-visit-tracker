@@ -1,5 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'employee_visit_tracker.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -41,9 +42,7 @@ class _LoginScreenState
     });
 
     await Future.delayed(
-      const Duration(
-        milliseconds: 500,
-      ),
+      const Duration(milliseconds: 500),
     );
 
     final email =
@@ -54,6 +53,20 @@ class _LoginScreenState
 
     if (email == adminEmail &&
         password == adminPassword) {
+      final prefs =
+      await SharedPreferences
+          .getInstance();
+
+      await prefs.setBool(
+        'is_logged_in',
+        true,
+      );
+
+      await prefs.setString(
+        'logged_in_email',
+        email,
+      );
+
       if (!mounted) return;
 
       setState(() {
@@ -81,6 +94,8 @@ class _LoginScreenState
             'Invalid email or password',
           ),
           backgroundColor: Colors.red,
+          behavior:
+          SnackBarBehavior.floating,
         ),
       );
     }
@@ -90,9 +105,9 @@ class _LoginScreenState
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
+
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -105,22 +120,33 @@ class _LoginScreenState
             child: Form(
               key: formKey,
               child: Column(
+                crossAxisAlignment:
+                CrossAxisAlignment.stretch,
                 children: [
-                  // Container(
-                  //   height: 100,
-                  //   width: 100,
-                  //   decoration:
-                  //   BoxDecoration(
-                  //     color: Colors.blue
-                  //         .withOpacity(0.1),
-                  //     shape: BoxShape.circle,
-                  //   ),
-                  //   child: const Icon(
-                  //     Icons.location_on,
-                  //     size: 55,
-                  //     color: Colors.blue,
-                  //   ),
-                  // ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+
+
+                  Center(
+                    child: Container(
+                      height: 90,
+                      width: 90,
+                      decoration:
+                      BoxDecoration(
+                        color: Colors.blue
+                            .withOpacity(0.1),
+                        shape:
+                        BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons
+                            .location_on_rounded,
+                        size: 50,
+                        color: Colors.blue,
+                      ),
+                    ),
+                  ),
 
                   const SizedBox(
                     height: 25,
@@ -131,7 +157,7 @@ class _LoginScreenState
                     textAlign:
                     TextAlign.center,
                     style: TextStyle(
-                      fontSize: 27,
+                      fontSize: 28,
                       fontWeight:
                       FontWeight.bold,
                     ),
@@ -142,16 +168,19 @@ class _LoginScreenState
                   ),
 
                   const Text(
-                    'Login to continue',
+                    'Manage employee visits easily',
+                    textAlign:
+                    TextAlign.center,
                     style: TextStyle(
                       color: Colors.grey,
-                      fontSize: 16,
+                      fontSize: 15,
                     ),
                   ),
 
                   const SizedBox(
-                    height: 35,
+                    height: 40,
                   ),
+
                   TextFormField(
                     controller:
                     emailController,
@@ -159,17 +188,13 @@ class _LoginScreenState
                     TextInputType
                         .emailAddress,
                     decoration:
-                    InputDecoration(
+                    const InputDecoration(
                       labelText: 'Email',
-                      prefixIcon:
-                      const Icon(
-                        Icons.email_outlined,
-                      ),
-                      border:
-                      OutlineInputBorder(
-                        borderRadius:
-                        BorderRadius
-                            .circular(12),
+                      hintText:
+                      'Enter your email',
+                      prefixIcon: Icon(
+                        Icons
+                            .email_outlined,
                       ),
                     ),
                     validator: (value) {
@@ -180,12 +205,20 @@ class _LoginScreenState
                         return 'Please enter email';
                       }
 
+                      if (!RegExp(
+                        r'^[^@]+@[^@]+\.[^@]+',
+                      ).hasMatch(
+                        value.trim(),
+                      )) {
+                        return 'Enter a valid email';
+                      }
+
                       return null;
                     },
                   ),
 
                   const SizedBox(
-                    height: 20,
+                    height: 18,
                   ),
 
                   TextFormField(
@@ -196,12 +229,12 @@ class _LoginScreenState
                     decoration:
                     InputDecoration(
                       labelText: 'Password',
-
+                      hintText:
+                      'Enter your password',
                       prefixIcon:
                       const Icon(
                         Icons.lock_outline,
                       ),
-
                       suffixIcon:
                       IconButton(
                         onPressed: () {
@@ -212,17 +245,11 @@ class _LoginScreenState
                         },
                         icon: Icon(
                           isPasswordVisible
-                              ? Icons.visibility
+                              ? Icons
+                              .visibility
                               : Icons
                               .visibility_off,
                         ),
-                      ),
-
-                      border:
-                      OutlineInputBorder(
-                        borderRadius:
-                        BorderRadius
-                            .circular(12),
                       ),
                     ),
                     validator: (value) {
@@ -231,6 +258,10 @@ class _LoginScreenState
                               .trim()
                               .isEmpty) {
                         return 'Please enter password';
+                      }
+
+                      if (value.length < 6) {
+                        return 'Password must be at least 6 characters';
                       }
 
                       return null;
@@ -242,8 +273,6 @@ class _LoginScreenState
                   ),
 
                   SizedBox(
-                    width:
-                    double.infinity,
                     height: 55,
                     child:
                     ElevatedButton(
@@ -257,8 +286,8 @@ class _LoginScreenState
                         width: 24,
                         child:
                         CircularProgressIndicator(
-                          strokeWidth:
-                          2,
+                          strokeWidth: 2,
+                          color: Colors.white,
                         ),
                       )
                           : const Text(
@@ -266,7 +295,7 @@ class _LoginScreenState
                         style:
                         TextStyle(
                           fontSize:
-                          17,
+                          16,
                           fontWeight:
                           FontWeight
                               .bold,
@@ -279,13 +308,39 @@ class _LoginScreenState
                     height: 25,
                   ),
 
-                  const Text(
-                    'Email: admin@test.com\n'
-                        'Password: 123456',
-                    textAlign:
-                    TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.grey,
+                  Container(
+                    padding:
+                    const EdgeInsets.all(
+                      16,
+                    ),
+                    decoration:
+                    BoxDecoration(
+                      color: Colors.blue
+                          .withOpacity(0.06),
+                      borderRadius:
+                      BorderRadius
+                          .circular(14),
+                    ),
+                    child: const Column(
+                      children: [
+                        Text(
+                          'Demo Credentials',
+                          style:
+                          TextStyle(
+                            fontWeight:
+                            FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(
+                          height: 8,
+                        ),
+                        Text(
+                          'admin@test.com',
+                        ),
+                        Text(
+                          'Password: 123456',
+                        ),
+                      ],
                     ),
                   ),
                 ],
